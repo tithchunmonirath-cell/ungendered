@@ -1,7 +1,22 @@
+"use client";
+
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
+
 import Image from "next/image";
 import Link from "next/link";
 
 export default function CommunityPage() {
+  const router = useRouter();
+
+useEffect(() => {
+  const auth = localStorage.getItem("ungendered-auth");
+
+  if (!auth) {
+    router.push("/access");
+  }
+}, []);
+
   return (
     <main className="bg-[#1E1E1E] text-[#FFFCFA] min-h-screen">
 

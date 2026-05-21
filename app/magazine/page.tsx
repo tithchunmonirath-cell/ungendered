@@ -1,14 +1,29 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function MagazinePage() {
+
+  const [isFreeMode, setIsFreeMode] = useState(false);
+
+  useEffect(() => {
+
+    const mode = localStorage.getItem("ungendered-mode");
+
+    if (mode === "free") {
+      setIsFreeMode(true);
+    }
+
+  }, []);
+
   return (
     <main className="bg-[#1E1E1E] text-[#FFFCFA] min-h-screen overflow-hidden relative">
 
       {/* NAVBAR */}
       <nav className="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 py-6 border-b border-black/10 bg-[#FFFCFA] backdrop-blur-md">
 
-        <Link href="/">
+        <Link href="/home">
           <Image
             src="/LOGOFINAL.svg"
             alt="UNGENDERED"
@@ -20,11 +35,39 @@ export default function MagazinePage() {
 
         <div className="hidden md:flex gap-16 text-sm uppercase font-anton text-[#1E1E1E]">
 
-          <Link href="/">Home</Link>
+          <Link href="/home">Home</Link>
           <Link href="/explore">Explore</Link>
           <Link href="/magazine">Magazine</Link>
-          <Link href="/community">Community</Link>
-          <Link href="/identity">Identity</Link>
+          {
+  isFreeMode ? (
+
+    <button className="opacity-30 cursor-not-allowed">
+      COMMUNITY 🔒
+    </button>
+
+  ) : (
+
+    <Link href="/community">
+      Community
+    </Link>
+
+  )
+}
+          {
+  isFreeMode ? (
+
+    <button className="opacity-30 cursor-not-allowed">
+      IDENTIFY 🔒
+    </button>
+
+  ) : (
+
+    <Link href="/identity">
+      Identity
+    </Link>
+
+  )
+}
 
         </div>
 
@@ -74,7 +117,7 @@ export default function MagazinePage() {
       <section className="grid grid-cols-1 md:grid-cols-2 min-h-screen overflow-hidden">
 
         {/* LEFT */}
-        <div className="bg-[#1500FF] relative flex flex-col justify-center px-10 md:px-20 py-24 overflow-hidden">
+        <div className="bg-[#1E1E1E] relative flex flex-col justify-center px-10 md:px-20 py-24 overflow-hidden">
 
           {/* BG WORD */}
           <h2 className="absolute top-0 left-0 font-anton uppercase text-[160px] md:text-[240px] leading-none text-[#FFFCFA]/12 pointer-events-none select-none">
@@ -88,6 +131,7 @@ export default function MagazinePage() {
 
           {/* TITLE */}
           <h1 className="font-anton uppercase text-[90px] md:text-[100px] leading-[0.9] text-[#FFFCFA] relative z-10">
+          
 
             RÉCITS
             <br />

@@ -1,14 +1,29 @@
+"use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function ExplorePage() {
+
+  const [isLocked, setIsLocked] = useState(true);
+
+useEffect(() => {
+
+  const auth = localStorage.getItem("ungendered-auth");
+
+  if (auth === "true") {
+    setIsLocked(false);
+  }
+
+}, []);
+
   return (
     <main className="bg-[#FFFCFA] text-[#1E1E1E] min-h-screen overflow-hidden">
 
       {/* NAVBAR */}
       <nav className="fixed top-0 left-0 w-full z-[999] flex justify-between items-center px-8 py-6 border-b border-[#FF5C1C]/15 bg-[#FFFCFA]/90 backdrop-blur-md">
 
-        <Link href="/">
+        <Link href="/home">
           <Image
             src="/LOGOFINAL.svg"
             alt="UNGENDERED"
@@ -20,11 +35,39 @@ export default function ExplorePage() {
 
         <div className="hidden md:flex gap-16 text-sm uppercase font-anton text-[#1E1E1E]">
 
-          <Link href="/">Home</Link>
+          <Link href="/home">Home</Link>
           <Link href="/explore">Explore</Link>
           <Link href="/magazine">Magazine</Link>
-          <Link href="/community">Community</Link>
-          <Link href="/identity">Identity</Link>
+          {
+  isLocked ? (
+
+    <button className="opacity-30 cursor-not-allowed">
+      COMMUNITY 🔒
+    </button>
+
+  ) : (
+
+    <Link href="/community">
+      Community
+    </Link>
+
+  )
+}
+          {
+  isLocked ? (
+
+    <button className="opacity-30 cursor-not-allowed">
+      IDENTIFY 🔒
+    </button>
+
+  ) : (
+
+    <Link href="/identity">
+      Identity
+    </Link>
+
+  )
+}
 
         </div>
 

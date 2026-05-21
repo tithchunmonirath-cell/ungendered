@@ -1,45 +1,79 @@
 @import "tailwindcss";
 
+/* ------------------------------ */
+/* FONTS */
+/* ------------------------------ */
+
 @font-face {
-  font-family: 'Anton';
-  src: url('/fonts/Anton-Regular.ttf') format('truetype');
+  font-family: "Anton";
+  src: url("/fonts/Anton-Regular.ttf") format("truetype");
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Oswald';
-  src: url('/fonts/Oswald-VariableFont_wght.ttf') format('truetype');
+  font-family: "Oswald";
+  src: url("/fonts/Oswald-VariableFont_wght.ttf")
+    format("truetype");
   font-display: swap;
 }
+
+/* ------------------------------ */
+/* ROOT COLORS */
+/* ------------------------------ */
 
 :root {
-  --black: #1E1E1E;
-  --white: #FFFCFA;
-  --blue: #020EF2;
-  --green: #B5FF6B;
-  --pink: #FF2494;
-  --orange: #FF480E;
+  --black: #1e1e1e;
+  --white: #fffcfa;
+  --blue: #020ef2;
+  --green: #b5ff6b;
+  --pink: #ff2494;
+  --orange: #ff480e;
+}
+
+/* ------------------------------ */
+/* GLOBAL */
+/* ------------------------------ */
+
+* {
+  box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+html,
 body {
+  margin: 0;
+  padding: 0;
   background: var(--black);
   color: var(--white);
-  font-family: 'Oswald', sans-serif;
 }
 
+/* ------------------------------ */
+/* DEFAULT FONT */
+/* ------------------------------ */
+
+body {
+  font-family: "Oswald", sans-serif;
+}
+
+/* ------------------------------ */
+/* FONT HELPERS */
+/* ------------------------------ */
+
 .font-anton {
-  font-family: 'Anton', sans-serif;
+  font-family: "Anton", sans-serif;
 }
 
 .font-oswald {
-  font-family: 'Oswald', sans-serif;
+  font-family: "Oswald", sans-serif;
 }
 
+/* ------------------------------ */
 /* HIDE SCROLLBAR */
+/* ------------------------------ */
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
@@ -47,4 +81,10 @@ body {
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+body {
+  overflow-y: auto !important;
+}
+html {
+  overflow-y: auto !important;
 }
